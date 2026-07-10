@@ -1,0 +1,247 @@
+{
+  "model": "resnet18",
+  "improved_model": "resnet18_staged_regularized",
+  "label_mode": "original_hard",
+  "train_manifest": "data\\processed\\manifests\\train_clean.csv",
+  "valid_manifest": "data\\processed\\manifests\\valid_clean.csv",
+  "test_manifest_not_used": "data\\processed\\manifests\\test_clean.csv",
+  "device": "cuda",
+  "baseline_config": {
+    "image_size": 224,
+    "batch_size": 64,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "dropout": 0.2,
+    "max_epochs": 20,
+    "early_stopping_patience": 5,
+    "use_pretrained": true,
+    "input_channels": 3,
+    "grayscale_strategy": "repeat 1 channel to 3 channels via transforms.Grayscale(num_output_channels=3)"
+  },
+  "improved_config": {
+    "image_size": 224,
+    "batch_size": 64,
+    "dropout": 0.4,
+    "label_smoothing": 0.05,
+    "weight_decay": 0.0005,
+    "selection_metric": "macro_f1",
+    "selection_tolerance": 0.005,
+    "selection_tie_breaker": "lower valid_loss when valid macro_f1 is within tolerance",
+    "stage_configs": [
+      {
+        "stage_name": "stage1_head_only",
+        "description": "Freeze backbone, train only classifier head",
+        "trainable_prefixes": [
+          "fc"
+        ],
+        "max_epochs": 5,
+        "patience": 3,
+        "lr_backbone": 0.0,
+        "lr_head": 0.001
+      },
+      {
+        "stage_name": "stage2_layer4_head",
+        "description": "Unfreeze layer4 and classifier head",
+        "trainable_prefixes": [
+          "layer4",
+          "fc"
+        ],
+        "max_epochs": 8,
+        "patience": 4,
+        "lr_backbone": 1e-05,
+        "lr_head": 0.0001
+      },
+      {
+        "stage_name": "stage3_layer3_layer4_head",
+        "description": "Optional fine-tune layer3, layer4 and classifier head",
+        "trainable_prefixes": [
+          "layer3",
+          "layer4",
+          "fc"
+        ],
+        "max_epochs": 6,
+        "patience": 3,
+        "lr_backbone": 5e-06,
+        "lr_head": 5e-05
+      }
+    ],
+    "use_pretrained": true,
+    "input_channels": 3,
+    "train_augmentation": "horizontal flip, small affine, mild brightness/contrast jitter",
+    "grayscale_strategy": "repeat 1 channel to 3 channels via transforms.Grayscale(num_output_channels=3)"
+  },
+  "baseline": {
+    "best_epoch": 17,
+    "best_valid_macro_f1": 0.6763070910248766,
+    "best_valid_metrics": {
+      "loss": 1.7683652532694543,
+      "accuracy": 0.689276667604841,
+      "balanced_accuracy": 0.6643208814358587,
+      "macro_f1": 0.6763070910248766,
+      "weighted_f1": 0.6861474784202284
+    },
+    "per_class": {
+      "angry": {
+        "precision": 0.5991735537190083,
+        "recall": 0.6318082788671024,
+        "f1-score": 0.6150583244962884,
+        "support": 459.0
+      },
+      "disgust": {
+        "precision": 0.8292682926829268,
+        "recall": 0.6071428571428571,
+        "f1-score": 0.7010309278350515,
+        "support": 56.0
+      },
+      "fear": {
+        "precision": 0.6135135135135135,
+        "recall": 0.46611909650924027,
+        "f1-score": 0.5297549591598599,
+        "support": 487.0
+      },
+      "happy": {
+        "precision": 0.8393617021276596,
+        "recall": 0.8855218855218855,
+        "f1-score": 0.8618241398143092,
+        "support": 891.0
+      },
+      "sad": {
+        "precision": 0.5702005730659025,
+        "recall": 0.6104294478527608,
+        "f1-score": 0.5896296296296296,
+        "support": 652.0
+      },
+      "surprise": {
+        "precision": 0.8047058823529412,
+        "recall": 0.8300970873786407,
+        "f1-score": 0.8172043010752689,
+        "support": 412.0
+      },
+      "neutral": {
+        "precision": 0.6201680672268908,
+        "recall": 0.6191275167785235,
+        "f1-score": 0.6196473551637279,
+        "support": 596.0
+      },
+      "accuracy": 0.689276667604841,
+      "macro avg": {
+        "precision": 0.696627369241263,
+        "recall": 0.6643208814358587,
+        "f1-score": 0.6763070910248766,
+        "support": 3553.0
+      },
+      "weighted avg": {
+        "precision": 0.6870368163410362,
+        "recall": 0.689276667604841,
+        "f1-score": 0.6861474784202284,
+        "support": 3553.0
+      }
+    },
+    "training_duration_seconds": 3107.167741060257,
+    "checkpoint_path": "reports\\checkpoints\\transfer_resnet18_best.pt",
+    "history_path": "reports\\metrics\\transfer_resnet18_history.csv",
+    "curves_path": "reports\\figures\\transfer_resnet18_training_curves.png",
+    "confusion_matrix_path": "reports\\figures\\transfer_resnet18_confusion_matrix.png"
+  },
+  "improved": {
+    "best_epoch": 19,
+    "best_stage": "stage3_layer3_layer4_head",
+    "best_valid_macro_f1": 0.5180954002142034,
+    "best_valid_loss": 1.143216701249086,
+    "best_valid_metrics": {
+      "loss": 1.143216701249086,
+      "accuracy": 0.6045595271601464,
+      "balanced_accuracy": 0.5170727653196096,
+      "macro_f1": 0.5180954002142034,
+      "weighted_f1": 0.5930018870258698
+    },
+    "per_class": {
+      "angry": {
+        "precision": 0.5145413870246085,
+        "recall": 0.5010893246187363,
+        "f1-score": 0.5077262693156733,
+        "support": 459.0
+      },
+      "disgust": {
+        "precision": 0.5555555555555556,
+        "recall": 0.08928571428571429,
+        "f1-score": 0.15384615384615385,
+        "support": 56.0
+      },
+      "fear": {
+        "precision": 0.4742268041237113,
+        "recall": 0.28336755646817247,
+        "f1-score": 0.35475578406169667,
+        "support": 487.0
+      },
+      "happy": {
+        "precision": 0.8044397463002114,
+        "recall": 0.8540965207631874,
+        "f1-score": 0.8285247686445292,
+        "support": 891.0
+      },
+      "sad": {
+        "precision": 0.49760765550239233,
+        "recall": 0.4785276073619632,
+        "f1-score": 0.4878811571540266,
+        "support": 652.0
+      },
+      "surprise": {
+        "precision": 0.7072072072072072,
+        "recall": 0.7621359223300971,
+        "f1-score": 0.7336448598130841,
+        "support": 412.0
+      },
+      "neutral": {
+        "precision": 0.4917617237008872,
+        "recall": 0.6510067114093959,
+        "f1-score": 0.5602888086642599,
+        "support": 596.0
+      },
+      "accuracy": 0.6045595271601464,
+      "macro avg": {
+        "precision": 0.5779057256306535,
+        "recall": 0.5170727653196096,
+        "f1-score": 0.5180954002142034,
+        "support": 3553.0
+      },
+      "weighted avg": {
+        "precision": 0.597773550070307,
+        "recall": 0.6045595271601464,
+        "f1-score": 0.5930018870258698,
+        "support": 3553.0
+      }
+    },
+    "training_duration_seconds": 3596.450117111206,
+    "checkpoint_path": "reports\\checkpoints\\transfer_resnet18_staged_best.pt",
+    "history_path": "reports\\metrics\\transfer_resnet18_staged_history.csv",
+    "curves_path": "reports\\figures\\transfer_resnet18_staged_training_curves.png",
+    "confusion_matrix_path": "reports\\figures\\transfer_resnet18_staged_confusion_matrix.png"
+  },
+  "comparison": [
+    {
+      "model": "resnet18_transfer_baseline",
+      "accuracy": 0.689276667604841,
+      "balanced_accuracy": 0.6643208814358587,
+      "macro_f1": 0.6763070910248766,
+      "weighted_f1": 0.6861474784202284,
+      "valid_loss": 1.7683652532694543
+    },
+    {
+      "model": "custom_cnn_no_aug_no_weights",
+      "accuracy": 0.6341120180129468,
+      "balanced_accuracy": 0.6100729559887252,
+      "macro_f1": 0.622168297316394,
+      "weighted_f1": 0.631462171874434,
+      "valid_loss": 1.08783372616788
+    },
+    {
+      "model": "resnet18_transfer_staged_regularized",
+      "accuracy": 0.6045595271601464,
+      "balanced_accuracy": 0.5170727653196096,
+      "macro_f1": 0.5180954002142034,
+      "weighted_f1": 0.5930018870258698,
+      "valid_loss": 1.143216701249086
+    }
+  ]
+}

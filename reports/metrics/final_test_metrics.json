@@ -1,0 +1,180 @@
+{
+  "model_name": "resnet18_ferplus_majority",
+  "label_mode": "ferplus_majority",
+  "checkpoint_path": "reports\\checkpoints\\phase9_ferplus_majority_best.pt",
+  "test_manifest": "data\\processed\\manifests\\test_clean.csv",
+  "private_test_policy": "PrivateTest used only in Phase 11 after model selection",
+  "filter_summary": {
+    "split": "test",
+    "rows_before": 3546,
+    "rows_after": 3546,
+    "removed_unknown_or_nf_majority": 0,
+    "removed_non_positive_emotion_vote_sum": 0
+  },
+  "class_names": [
+    "neutral",
+    "happiness",
+    "surprise",
+    "sadness",
+    "anger",
+    "disgust",
+    "fear",
+    "contempt"
+  ],
+  "metrics": {
+    "loss": 0.8680197745477555,
+    "accuracy": 0.8121827411167513,
+    "balanced_accuracy": 0.6310026208102661,
+    "macro_f1": 0.6701321877552006,
+    "weighted_f1": 0.8076947980572557
+  },
+  "per_class_report": {
+    "neutral": {
+      "precision": 0.807720861172977,
+      "recall": 0.8621236133122029,
+      "f1-score": 0.8340360291299348,
+      "support": 1262.0
+    },
+    "happiness": {
+      "precision": 0.8950159066808059,
+      "recall": 0.9094827586206896,
+      "f1-score": 0.9021913415285944,
+      "support": 928.0
+    },
+    "surprise": {
+      "precision": 0.8322295805739515,
+      "recall": 0.8490990990990991,
+      "f1-score": 0.8405797101449275,
+      "support": 444.0
+    },
+    "sadness": {
+      "precision": 0.6600496277915633,
+      "recall": 0.5990990990990991,
+      "f1-score": 0.628099173553719,
+      "support": 444.0
+    },
+    "anger": {
+      "precision": 0.7774294670846394,
+      "recall": 0.7630769230769231,
+      "f1-score": 0.7701863354037267,
+      "support": 325.0
+    },
+    "disgust": {
+      "precision": 0.6923076923076923,
+      "recall": 0.391304347826087,
+      "f1-score": 0.5,
+      "support": 23.0
+    },
+    "fear": {
+      "precision": 0.711864406779661,
+      "recall": 0.45161290322580644,
+      "f1-score": 0.5526315789473685,
+      "support": 93.0
+    },
+    "contempt": {
+      "precision": 0.6666666666666666,
+      "recall": 0.2222222222222222,
+      "f1-score": 0.3333333333333333,
+      "support": 27.0
+    },
+    "accuracy": 0.8121827411167513,
+    "macro avg": {
+      "precision": 0.7554105261322447,
+      "recall": 0.6310026208102661,
+      "f1-score": 0.6701321877552006,
+      "support": 3546.0
+    },
+    "weighted avg": {
+      "precision": 0.8080320079724947,
+      "recall": 0.8121827411167513,
+      "f1-score": 0.8076947980572557,
+      "support": 3546.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      1088,
+      44,
+      20,
+      86,
+      19,
+      1,
+      2,
+      2
+    ],
+    [
+      40,
+      844,
+      14,
+      12,
+      15,
+      0,
+      3,
+      0
+    ],
+    [
+      31,
+      11,
+      377,
+      8,
+      11,
+      0,
+      6,
+      0
+    ],
+    [
+      131,
+      25,
+      4,
+      266,
+      12,
+      1,
+      4,
+      1
+    ],
+    [
+      35,
+      15,
+      9,
+      14,
+      248,
+      2,
+      2,
+      0
+    ],
+    [
+      3,
+      3,
+      2,
+      3,
+      3,
+      9,
+      0,
+      0
+    ],
+    [
+      7,
+      1,
+      26,
+      10,
+      7,
+      0,
+      42,
+      0
+    ],
+    [
+      12,
+      0,
+      1,
+      4,
+      4,
+      0,
+      0,
+      6
+    ]
+  ],
+  "confusion_matrix_path": "reports\\figures\\final_test_confusion_matrix.png",
+  "predictions_path": "reports\\metrics\\final_test_predictions.csv",
+  "phase9_checkpoint_valid_macro_f1": 0.7196734417287761,
+  "phase9_checkpoint_epoch": 12
+}

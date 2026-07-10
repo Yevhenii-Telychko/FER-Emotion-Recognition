@@ -1,0 +1,4 @@
+label_mode,num_classes,class_names,best_epoch,best_valid_macro_f1,valid_loss,valid_accuracy,valid_balanced_accuracy,valid_macro_f1,valid_weighted_f1,training_duration_seconds,checkpoint_path
+ferplus_majority,8,"neutral,happiness,surprise,sadness,anger,disgust,fear,contempt",12,0.7196734417287761,0.7415156309751602,0.8291584576414298,0.6794048071387124,0.7196734417287761,0.8259395169703659,3092.021068096161,reports\checkpoints\phase9_ferplus_majority_best.pt
+ferplus_soft,8,"neutral,happiness,surprise,sadness,anger,disgust,fear,contempt",4,0.6911363730216706,0.8294383469615693,0.825218125527723,0.6479106336349357,0.6911363730216706,0.8223353436019625,3428.5273265838623,reports\checkpoints\phase9_ferplus_soft_best.pt
+original_hard,7,"angry,disgust,fear,happy,sad,surprise,neutral",12,0.6528930088220237,1.467484338129872,0.6633830565719111,0.6432217843957672,0.6528930088220237,0.6622983376771687,2206.288945913315,reports\checkpoints\phase9_original_hard_best.pt

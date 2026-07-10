@@ -1,0 +1,20 @@
+# Python 3.11
+# Core scientific stack
+numpy
+pandas
+matplotlib
+
+# Image processing
+pillow
+scikit-image
+
+# Classical ML baseline (HOG + Linear SVM)
+scikit-learn
+
+# Deep learning
+torch
+torchvision
+
+# Utilities
+tqdm
+ipython

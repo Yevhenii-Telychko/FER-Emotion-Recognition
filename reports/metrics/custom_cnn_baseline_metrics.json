@@ -1,0 +1,124 @@
+{
+  "model": "CustomFERCCNN",
+  "label_mode": "original_hard",
+  "train_manifest": "data\\processed\\manifests\\train_clean.csv",
+  "valid_manifest": "data\\processed\\manifests\\valid_clean.csv",
+  "test_manifest_not_used": "data\\processed\\manifests\\test_clean.csv",
+  "device": "cuda",
+  "config": {
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 65,
+    "early_stopping_patience": 6,
+    "dropout": 0.35,
+    "class_weights": [
+      {
+        "class_id": 0,
+        "class_name": "angry",
+        "class_weight": 1.0340569680192322
+      },
+      {
+        "class_id": 1,
+        "class_name": "disgust",
+        "class_weight": 9.43156146179402
+      },
+      {
+        "class_id": 2,
+        "class_name": "fear",
+        "class_weight": 1.0041028543133024
+      },
+      {
+        "class_id": 3,
+        "class_name": "happy",
+        "class_weight": 0.565157668418538
+      },
+      {
+        "class_id": 4,
+        "class_name": "sad",
+        "class_weight": 0.8495122389131605
+      },
+      {
+        "class_id": 5,
+        "class_name": "surprise",
+        "class_weight": 1.2862579855919531
+      },
+      {
+        "class_id": 6,
+        "class_name": "neutral",
+        "class_weight": 0.8285130599737341
+      }
+    ]
+  },
+  "best_epoch": 32,
+  "best_valid_macro_f1": 0.5710341618941396,
+  "best_valid_metrics": {
+    "loss": 1.0482712720871776,
+    "accuracy": 0.6175063326766114,
+    "balanced_accuracy": 0.6198350100237813,
+    "macro_f1": 0.5710341618941396,
+    "weighted_f1": 0.613262674622751
+  },
+  "per_class": {
+    "angry": {
+      "precision": 0.5606796116504854,
+      "recall": 0.5032679738562091,
+      "f1-score": 0.5304247990815155,
+      "support": 459.0
+    },
+    "disgust": {
+      "precision": 0.2867132867132867,
+      "recall": 0.7321428571428571,
+      "f1-score": 0.4120603015075377,
+      "support": 56.0
+    },
+    "fear": {
+      "precision": 0.47692307692307695,
+      "recall": 0.3182751540041068,
+      "f1-score": 0.3817733990147783,
+      "support": 487.0
+    },
+    "happy": {
+      "precision": 0.8621103117505995,
+      "recall": 0.8069584736251403,
+      "f1-score": 0.8336231884057971,
+      "support": 891.0
+    },
+    "sad": {
+      "precision": 0.5160744500846024,
+      "recall": 0.4677914110429448,
+      "f1-score": 0.4907481898632341,
+      "support": 652.0
+    },
+    "surprise": {
+      "precision": 0.6861598440545809,
+      "recall": 0.8543689320388349,
+      "f1-score": 0.7610810810810811,
+      "support": 412.0
+    },
+    "neutral": {
+      "precision": 0.5319727891156463,
+      "recall": 0.6560402684563759,
+      "f1-score": 0.5875281743050338,
+      "support": 596.0
+    },
+    "accuracy": 0.6175063326766114,
+    "macro avg": {
+      "precision": 0.5600904814703255,
+      "recall": 0.6198350100237813,
+      "f1-score": 0.5710341618941396,
+      "support": 3553.0
+    },
+    "weighted avg": {
+      "precision": 0.6220219227563785,
+      "recall": 0.6175063326766114,
+      "f1-score": 0.613262674622751,
+      "support": 3553.0
+    }
+  },
+  "training_duration_seconds": 1876.2257504463196,
+  "checkpoint_path": "reports\\checkpoints\\custom_cnn_baseline_best.pt",
+  "history_path": "reports\\metrics\\custom_cnn_baseline_history.csv",
+  "confusion_matrix_path": "reports\\figures\\custom_cnn_baseline_confusion_matrix.png",
+  "training_curves_path": "reports\\figures\\custom_cnn_baseline_training_curves.png"
+}
